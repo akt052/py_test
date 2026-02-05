@@ -1,27 +1,15 @@
-from enum import Enum
 from fastapi import FastAPI
-
-class ModelName(str, Enum):
-    alexnet = "alexnet"
-    resnet = "resnet"
-    lenet = "lenet"
 
 app = FastAPI()
 
-@app.get("/models/{model_name}")
-async def get_model(model_name: ModelName):
-    if model_name.value is "alexnet":
-        return {"model_name": model_name, "message": f"deep learning {model_name}"}
-    elif model_name.value is "resnet":
-        return {"model_name": model_name, "message": f"deep learning CNN {model_name}"}
-    else:
-        return {"model_name": model_name, "message": f"deep learning {model_name}"}
+@app.get("/users/{user_id}/items/{item_id}")
+async def read_user_item(user_id: int, item_id: str, q: str | None = None, short: bool = False):
+    item = {"user_id": user_id, "item_id": item_id}
 
-# from fastapi import FastAPI
-
-# app = FastAPI()
-
-
-# @app.get("/files/{file_path:path}")
-# async def read_file(file_path: str):
-#     return {"file_path": file_path}
+    if q:
+        item.update({"q": q})
+    if not short:
+        item.update({
+            "desc": "this is an amazing item"
+        })
+    return item
